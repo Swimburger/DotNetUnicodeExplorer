@@ -29,7 +29,7 @@ jobs:
         uses: pnpm/action-setup@v6.1.1
 
       - name: Setup Node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: '24'
           cache: pnpm
@@ -43,7 +43,9 @@ jobs:
           dotnet restore tests/DotNetUnicodeExplorer.Tests/DotNetUnicodeExplorer.Tests.csproj
 
       - name: Run .NET tests
-        run: dotnet test tests/DotNetUnicodeExplorer.Tests/DotNetUnicodeExplorer.Tests.csproj --configuration Release --no-restore --disable-build-servers -p:UseSharedCompilation=false
+        run: |
+          dotnet build tests/DotNetUnicodeExplorer.Tests/DotNetUnicodeExplorer.Tests.csproj --configuration Release --no-restore --disable-build-servers -p:UseSharedCompilation=false
+          dotnet test --project tests/DotNetUnicodeExplorer.Tests/DotNetUnicodeExplorer.Tests.csproj --configuration Release --no-build
 
       - name: Publish optimized Release
         run: pnpm run build
