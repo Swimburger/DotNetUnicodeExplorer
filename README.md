@@ -27,7 +27,7 @@ The explorer names the invisible and bidirectional controls that are useful duri
 
 - .NET SDK 11.0.100 or later in the 11.0 feature band
 - Node.js 24 or later
-- pnpm 12.23.0
+- pnpm 12.29.0
 - The `wasm-tools` .NET workload for optimized publishing
 
 ## Develop
@@ -41,7 +41,7 @@ dotnet run
 
 ```sh
 pnpm install
-dotnet test tests/DotNetUnicodeExplorer.Tests/DotNetUnicodeExplorer.Tests.csproj --configuration Release
+dotnet test --project tests/DotNetUnicodeExplorer.Tests/DotNetUnicodeExplorer.Tests.csproj --configuration Release
 pnpm run build:cloudflare
 pnpm exec playwright install chromium
 pnpm run test:e2e
